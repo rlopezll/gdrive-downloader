@@ -1,0 +1,6 @@
+dist/
+credentials.json
+gdrive-dl.yaml
+*.part
+gdrive-dl
+gdrive-dl.exe

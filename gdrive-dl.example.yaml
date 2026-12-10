@@ -1,0 +1,32 @@
+# Configuración de gdrive-dl. Cópialo como "gdrive-dl.yaml" y ajústalo.
+#
+# Se busca en este orden: la ruta de -config, ./gdrive-dl.yaml, junto al ejecutable, y en la
+# carpeta de configuración del usuario (%AppData%\gdrive-downloader en Windows,
+# ~/.config/gdrive-downloader en Linux, ~/Library/Application Support/gdrive-downloader en macOS).
+#
+# Todo es opcional. Las opciones de la línea de comandos tienen prioridad sobre este fichero.
+# Las rutas locales relativas se resuelven desde la carpeta de este fichero.
+#
+# Las referencias a Drive pueden ser:
+#   - una ruta dentro de "Mi unidad":   /Proyectos/Backups/datos.zip
+#   - un enlace:                        https://drive.google.com/file/d/1AbC.../view
+#   - un ID:                            1AbCdEfGhIjKlMnOpQrStUvWxYz
+
+# Cliente OAuth de Google: o la ruta al JSON descargado de Google Cloud...
+credentials: credentials.json
+# ...o directamente sus valores:
+# client_id: "123456-abc.apps.googleusercontent.com"
+# client_secret: "GOCSPX-..."
+
+download:
+  file: /Proyectos/Backups/datos.zip   # qué descargar si no se indica en la línea de comandos
+  output: ./descargas                  # carpeta local de destino
+  unzip: false                         # descomprimir tras descargar
+  rm_zip: false                        # borrar el .zip tras descomprimir
+  overwrite: false                     # true = sobrescribir sin preguntar
+
+upload:
+  # file: ./salida/datos.zip           # qué subir si no se indica en la línea de comandos
+  folder: /Proyectos/Backups           # carpeta de Drive destino (se crea si no existe)
+  # name: datos.zip                    # nombre en Drive (por defecto, el del fichero local)
+  overwrite: true                      # true = sobrescribir sin preguntar si ya existe
